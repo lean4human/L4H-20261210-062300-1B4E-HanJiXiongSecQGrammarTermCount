@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is allowed, and the empty list is the multiplicative identity word used by the x rule.",
+      "clause": "word_domain",
+      "conclusion": "The Lean word alphabet and the polynomial-valued finite-support type encode the domain used by the conjecture.",
+      "definitions": "The Boolean distinguishes the two master letters, and lists are finite words over these indexed letters.",
+      "dependencies": "Polynomial and Finsupp provide the coefficient ring and finite expressions, and the list type retains word order.",
+      "hypotheses": "The coefficients are formal integer polynomials in an indeterminate, with no numerical specialization of q.",
+      "nonvacuity": "The initial word consists of a single y at index zero and has polynomial coefficient one.",
+      "quantifiers": "Every letter has a natural-number index. A word may have any finite length, including zero.",
+      "scope_and_credit": "Section 3.2 permits characteristic-zero coefficient rings. The canonical injection from the integers preserves the generated coefficients and their nonzero status. The two rules, sort and shift preserve the subalgebra of positive words inside the free group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the common coefficient is one. The empty alternative appears in the x branch for every permitted j.",
+      "clause": "replacement_rules",
+      "conclusion": "The finite-support replacements have exactly the two displayed right-hand sides in the manuscript.",
+      "definitions": "The true branch replaces y_j by y_j followed by x at index j+1. The false branch replaces x_j by either the empty word or x_j followed by x at index j+1.",
+      "dependencies": "The coefficient ring supplies X and its powers, and Finsupp.single attaches each coefficient to its ordered replacement word.",
+      "hypotheses": "Both alternatives for x_j carry the same coefficient X raised to the original index. The sole alternative for y_j has that coefficient as well.",
+      "nonvacuity": "The y_0 rule gives the word y_0 x_1 before normalization, whose coefficient one is nonzero.",
+      "quantifiers": "Both rules are defined for every index j in the natural numbers, including the index zero.",
+      "scope_and_credit": "Section 3.10, p. 14 gives the rules of the fifth listed grammar, the uppercase Sec grammar with DIO. The y letter retains its index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sorting equal letters leaves the same word. Sorting and shifting an empty word yield the empty word.",
+      "clause": "descending_order_and_shift",
+      "conclusion": "Insertion sort implements DIO, and mapping the successor index implements the indicated up-arrow.",
+      "definitions": "The comparator places the higher index first, and on a tie the false x tag precedes the true y tag. The shift maps the index j to j+1.",
+      "dependencies": "The decidable relation supports insertion sort. List.map applies the index change independently to each suffix letter.",
+      "hypotheses": "The sorting and shifting operations preserve letter types and act on words with nonnegative indices.",
+      "nonvacuity": "At equal index the comparison puts x_j before y_j, and at unequal indices it places x_1 ahead of y_0.",
+      "quantifiers": "The order compares any pair of indexed letters, and the shift acts on each letter of a finite word.",
+      "scope_and_credit": "Definition 3.3, p. 7 lists DIO as descending index with x before y on ties. Definition 3.5, p. 8 defines the shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has no positions and derivative zero. The final position has an empty shifted suffix.",
+      "clause": "word_derivative",
+      "conclusion": "The range sum and Finsupp sums implement the displayed derivative and collect contributions supported on the same sorted word.",
+      "definitions": "The Lean summand uses the prefix, each replacement word and the shifted suffix in that order, then normalizes the concatenation.",
+      "dependencies": "The construction uses the previously specified rule, shift and DIO. Finset.range converts the displayed one-based positions to zero-based list indices.",
+      "hypotheses": "The replacement coefficient multiplies the normalized result, and the linear extension scales each word derivative by its input polynomial coefficient.",
+      "nonvacuity": "A one-letter input has exactly one position. Every index passed to getD is in range, so the default letter supplies no summand.",
+      "quantifiers": "The derivative sums once over every position of a word and then extends to every finite polynomial expression.",
+      "scope_and_credit": "Definition 3.6, p. 8 applies the shift to the suffix following the replaced letter and applies the order to the whole resulting word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An iteration of order zero would be the identity, and the target explicitly restricts the asserted formula to positive orders.",
+      "clause": "iteration_and_support",
+      "conclusion": "The Lean left side computes the number of distinct collected words represented by the displayed Omega of D to the n applied to y_0.",
+      "definitions": "The iterate notation composes secDeriv n times, and Finsupp.support.card counts exactly the words with nonzero polynomial coefficient.",
+      "dependencies": "The finite-support sums have already combined identical words. Support membership observes whether the resulting polynomial coefficient is nonzero.",
+      "hypotheses": "The starting singleton pairs the y tag at index zero with coefficient one, in the polynomial coefficient ring.",
+      "nonvacuity": "At order one the only resulting normalized word is x_1 y_0 with coefficient one, giving a singleton support.",
+      "quantifiers": "The n-fold iteration is applied to the initial word y_0, and the count ranges over the support of that finite expression.",
+      "scope_and_credit": "Definition 3.7, p. 9 gives the iteration convention. Appendix III, p. 63 defines a term by its nonzero coefficient and counts each word once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two exceptions cover n=1 and n=2. The odd and even branches cover n≥3 and n≥4 respectively, according to parity.",
+      "clause": "positive_orders",
+      "conclusion": "The proposition asserts the positive direction of the conjecture, namely equality between the support size and the piecewise value for every positive order.",
+      "definitions": "Lean quantifies over natural n and guards the equality by 1 ≤ n. The branches compute the parity parameter using natural division by two.",
+      "dependencies": "Parity and floor division over the naturals give the unique k used by each displayed formula.",
+      "hypotheses": "The hypothesis 1 ≤ n is the sole premise of the count equality. The parity conditions arise from the case split.",
+      "nonvacuity": "There are admissible inputs in each branch, including n=1, n=2, n=3 and n=4.",
+      "quantifiers": "The quantified variable n ranges over all positive integers. The integer k in a parity case is determined uniquely as floor(n/2).",
+      "scope_and_credit": "Conjecture III.7, p. 66 states the complete positive-order count for uppercase Sec and starts from y_0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dedicated branches prevent n=1 and n=2 from entering the formulas whose k bounds begin at one and two respectively.",
+      "clause": "initial_cases",
+      "conclusion": "The asserted support cardinalities are one at the first order and three at the second order, as in the first two display rows.",
+      "definitions": "The function tests equality with one first and then equality with two, returning one and three respectively.",
+      "dependencies": "The order tests precede the parity test, so the exceptional values are selected before arithmetic in the general formulas.",
+      "hypotheses": "Both inputs satisfy the target premise 1 ≤ n and activate their dedicated branches.",
+      "nonvacuity": "The explicit inputs n=1 and n=2 both lie within the quantified domain and have defined iterated supports.",
+      "quantifiers": "The first two branches concern the individual input orders n=1 and n=2.",
+      "scope_and_credit": "The first two rows of Conjecture III.7, p. 66 agree with the first two values of the reported initial sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order in this branch is n=3 with k=1 and value eight. The exceptional n=1 is handled before the parity test.",
+      "clause": "odd_orders",
+      "conclusion": "Division by six is exact on this branch, so the natural-number value equals the fraction in the conjecture.",
+      "definitions": "The test n mod 2 = 1 chooses the branch, and n/2 is k. Its numerator is 20k³+33k²+k−6 and its denominator is six.",
+      "dependencies": "The initial tests remove orders one and two. Natural division by two and the parity test recover the branch parameter and its bound.",
+      "hypotheses": "For k≥1 the numerator is at least 48, making natural subtraction exact. Modulo two it is k²+k, and modulo three it is 2k³+k. Both residues vanish.",
+      "nonvacuity": "The input n=3 makes the odd branch active and gives a positive integral result, consistent with the paper’s sequence.",
+      "quantifiers": "Every odd n beyond the exceptional inputs is 2k+1 for a unique integer k≥1, and every such k yields an admitted order.",
+      "scope_and_credit": "This is the odd-order row of Conjecture III.7, p. 66 for the count of words in D^n(y_0).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order in this branch is n=4 with k=2 and value 23. The hypothesis excludes zero and the exceptional test handles n=2.",
+      "clause": "even_orders",
+      "conclusion": "The subtraction and division are exact in the natural numbers and recover the even fraction in the conjecture.",
+      "definitions": "The final branch uses k=n/2 and evaluates the product (20k−17)(k+1)k, divided by six.",
+      "dependencies": "The earlier tests and the positive-order premise force the residual branch to have even n≥4, which gives the required bound for k.",
+      "hypotheses": "At k≥2, 20k−17 is positive. The factor k(k+1) is even. For k modulo three equal to zero, one or two, a factor of three comes from k, 20k−17 or k+1, respectively.",
+      "nonvacuity": "The input n=4 activates the final branch and gives a positive integral result, consistent with the original initial counts.",
+      "quantifiers": "Every even n beyond the exceptional inputs is 2k for a unique integer k≥2, and every such k yields an admitted order.",
+      "scope_and_credit": "This is the even-order row of Conjecture III.7, p. 66 for the count of words in D^n(y_0).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca78d0a3f7d94587b64f274a590b9893124495853236cee0eb0cdcb0f97986d3",
+  "repository": "lean4human/L4H-20261210-062300-1B4E-HanJiXiongSecQGrammarTermCount",
+  "reviewer_operation": "site-review-duXhbOwDVqlbSop5_kiT92yPJDg0Xv8k0sNzt5Qjnvs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper defines the general framework on pp. 6–9, singles out the uppercase Sec DIO grammar on p. 14, and defines the term count on p. 63. Conjecture III.7 on p. 66 gives the full four-case equality. The exact frozen excerpts cover the coefficient and word domains, both rules, normalization and shift, the linear derivative, iteration, term count, positive quantifier and all four values. The paper’s positive-word orbit from y_0 and its integer-generated coefficients identify the same support in the frozen encoding.",
+  "source_digest": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9",
+  "target_id": "proposition"
+}
