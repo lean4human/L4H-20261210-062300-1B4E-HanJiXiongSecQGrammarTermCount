@@ -24,6 +24,30 @@
           "value": "这四种情形确定了 $G_{\\mathrm{Sec}}$ 的每个正阶迭代导数的支持集大小。从三阶起，项数分别由奇阶和偶阶的三次多项式精确给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum for the empty word is empty. The initial orders one and two are explicit branches, order zero is excluded, and the general odd and even branches start at three and four.",
+        "correspondence": {
+          "conclusion": "The support size equals 1 at n=1, equals 3 at n=2, and equals the respective cubic expression divided by six on each remaining odd or even order.",
+          "correspondence": "Boolean tags and natural indices represent letters, ordered lists represent words, X represents q and finite support implements collection of like words. The parity tests recover the exact bounds and quotients of the source.",
+          "definitions": "Section 3.10 fixes the two replacements and DIO. Definitions 3.3 and 3.5–3.7 fix normalization, suffix shift, derivative and iteration. Appendix III defines a term by a nonzero coefficient.",
+          "hypotheses": "The order n is a positive integer. The index j ranges over the nonnegative integers and q is formal. The relevant group-algebra expressions stay in positive words with coefficients generated over the integers.",
+          "reviewer": "site-review-duXhbOwDVqlbSop5_kiT92yPJDg0Xv8k0sNzt5Qjnvs",
+          "scope": "The target is the full positive-order count in Conjecture III.7 for the DIO grammar with y_j replaced by q^j y_j x_{j+1}. The paper records the formula as a conjecture and credits the authors with its statement.",
+          "source_statement": "Appendix III, Conjecture III.7 on p. 66 states the four-case formula for the distinct-word count of every positive derivative order on y_0 in uppercase Sec."
+        },
+        "dependencies": "The target uses Mathlib finite supports, polynomials, ordered lists and natural-number arithmetic to express definitions from the paper. The later TrureTuring proof is a separate cited declaration.",
+        "domains": "Finite positive-letter words include the empty word. The orbit of y_0 stays in this domain, and the injection of the integers into the source characteristic-zero ring preserves support after collecting terms.",
+        "evidence": {
+          "audit_sha256": "fcd0f59833ff76db3257297da1b781636313bf1fd55f6c74e2e25f338a425de2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca78d0a3f7d94587b64f274a590b9893124495853236cee0eb0cdcb0f97986d3"
+        },
+        "nonvacuity": "The starting singleton has coefficient one, order one has support containing x_1 y_0, and the quantified domain contains an input for each of the four cases.",
+        "preparer": "site-publication-5485caefe6ca070ccd60ded5e5b41734e58961c3",
+        "reviewer": "site-review-duXhbOwDVqlbSop5_kiT92yPJDg0Xv8k0sNzt5Qjnvs",
+        "source_sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9",
+        "target_digest": "79c9952d05581ef0f77283d1cd08f316024d283846c0c984dc4785b0b3fe6264"
+      },
       "source": {
         "authors": [
           "Guo-Niu Han",
@@ -36,7 +60,7 @@
         "revision": "5485caefe6ca070ccd60ded5e5b41734e58961c3",
         "sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79c9952d05581ef0f77283d1cd08f316024d283846c0c984dc4785b0b3fe6264"
     }
   }
