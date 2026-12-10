@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameter $q$ is an indeterminate, coefficients lie in $\\mathbb Z[q]$, and $x_j,y_j$ for $j\\ge 0$ are noncommuting letters. Words are finite, including the empty word.",
+      "id": "word_domain",
+      "lean_fragment": "private abbrev SecLetter := Bool × ℕ\n\n-- The Boolean is false for x and true for y.",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(x_j)=q^j(1+x_jx_{j+1}),\\qquad R(y_j)=q^j y_jx_{j+1}.\n$$",
+      "id": "replacement_rules",
+      "lean_fragment": "private noncomputable def secRule (v : SecLetter) : List SecLetter →₀ ℤ[X] :=\n  if v.1 then Finsupp.single [v, (false, v.2 + 1)] (X ^ v.2)\n  else Finsupp.single [] (X ^ v.2) + Finsupp.single [v, (false, v.2 + 1)] (X ^ v.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $1$ in $R(x_j)$ denotes the empty word. The order $\\rho$ sorts letters by decreasing index, placing $x_j$ before $y_j$ at equal index. Write $\\uparrow$ for the operation that adds one to every index in a word. On a word $w_1\\cdots w_m$ define",
+      "id": "descending_order_and_shift",
+      "lean_fragment": "private def secDioLe (a b : SecLetter) : Prop :=\n  b.2 < a.2 ∨ (a.2 = b.2 ∧ (a.1 = false ∨ b.1 = true))\n\nprivate instance : DecidableRel secDioLe := fun a b => by\n  unfold secDioLe\n  infer_instance\n\nprivate def secDio (w : List SecLetter) : List SecLetter :=\n  w.insertionSort secDioLe\n\nprivate def secShift (w : List SecLetter) : List SecLetter :=\n  w.map fun v => (v.1, v.2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(w_1\\cdots w_m)=\\sum_{i=1}^{m}\\rho\\bigl(w_1\\cdots w_{i-1}\\,R(w_i)\\,\\uparrow(w_{i+1}\\cdots w_m)\\bigr).\n$$\n\nExtend $\\rho$ and $D$ linearly over $\\mathbb Z[q]$. Let $D^n$ denote $n$ iterations of $D$, and let $\\Omega(E)$ count the distinct words of $E$ whose polynomial coefficients are nonzero after like terms have been collected.",
+      "id": "word_derivative",
+      "lean_fragment": "private noncomputable def secDerivWord (w : List SecLetter) : List SecLetter →₀ ℤ[X] :=\n  ∑ j ∈ Finset.range w.length,\n    (secRule (w.getD j (false, 0))).sum fun t c =>\n      Finsupp.single (secDio (w.take j ++ t ++ secShift (w.drop (j + 1)))) c\n\nprivate noncomputable def secDeriv (E : List SecLetter →₀ ℤ[X]) : List SecLetter →₀ ℤ[X] :=\n  E.sum fun w c => c • secDerivWord w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend $\\rho$ and $D$ linearly over $\\mathbb Z[q]$. Let $D^n$ denote $n$ iterations of $D$, and let $\\Omega(E)$ count the distinct words of $E$ whose polynomial coefficients are nonzero after like terms have been collected.",
+      "id": "iteration_and_support",
+      "lean_fragment": "    (secDeriv^[n] (Finsupp.single [(true, 0)] 1)).support.card = secOmegaFormula n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$, the conjecture asserts the following formula, with $k$ an integer.",
+      "id": "positive_orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (secDeriv^[n] (Finsupp.single [(true, 0)] 1)).support.card = secOmegaFormula n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 & n=1,\\\\\n3 & n=2,\\\\",
+      "id": "initial_cases",
+      "lean_fragment": "private def secOmegaFormula (n : ℕ) : ℕ :=\n  if n = 1 then 1\n  else if n = 2 then 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(20k^3+33k^2+k-6)/6 & n=2k+1,\\ k\\ge 1,\\\\",
+      "id": "odd_orders",
+      "lean_fragment": "  else if n % 2 = 1 then (20 * (n / 2) ^ 3 + 33 * (n / 2) ^ 2 + n / 2 - 6) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(20k-17)(k+1)k/6 & n=2k,\\ k\\ge 2 .",
+      "id": "even_orders",
+      "lean_fragment": "  else (20 * (n / 2) - 17) * (n / 2 + 1) * (n / 2) / 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5485caefe6ca070ccd60ded5e5b41734e58961c3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies DIO normalization, formal polynomial coefficients and the support count, then states the two initial values and both parity formulas for the iterates starting at y_0.",
+      "credit": "Guo-Niu Han, Kathy Q. Ji and Huan Xiong posed Conjecture III.7 and reported initial values on p. 66 of arXiv:2604.23959v2. The cited fixed TrureTuring declaration records the later formal proof.",
+      "motivation": "The order of the q-derivative changes which words coalesce. An exact support count makes it possible to track how many distinct terms the Sec grammar generates at each positive order.",
+      "statement": "Let $G_{\\mathrm{Sec}}$ be the $q$-derivative grammar with the following rules for every $j\\ge 0$.\n\n$$\nR(x_j)=q^j(1+x_jx_{j+1}),\\qquad R(y_j)=q^j y_jx_{j+1}.\n$$\n\nThe $1$ in $R(x_j)$ denotes the empty word. The order $\\rho$ sorts letters by decreasing index, placing $x_j$ before $y_j$ at equal index. Write $\\uparrow$ for the operation that adds one to every index in a word. On a word $w_1\\cdots w_m$ define\n\n$$\nD(w_1\\cdots w_m)=\\sum_{i=1}^{m}\\rho\\bigl(w_1\\cdots w_{i-1}\\,R(w_i)\\,\\uparrow(w_{i+1}\\cdots w_m)\\bigr).\n$$\n\nExtend $\\rho$ and $D$ linearly over $\\mathbb Z[q]$. Let $D^n$ denote $n$ iterations of $D$, and let $\\Omega(E)$ count the distinct words of $E$ whose polynomial coefficients are nonzero after like terms have been collected.\n\nFor every integer $n\\ge 1$, the conjecture asserts the following formula, with $k$ an integer.\n\n$$\n\\Omega(D^n(y_0))=\n\\begin{cases}\n1 & n=1,\\\\\n3 & n=2,\\\\\n(20k^3+33k^2+k-6)/6 & n=2k+1,\\ k\\ge 1,\\\\\n(20k-17)(k+1)k/6 & n=2k,\\ k\\ge 2 .\n\\end{cases}\n$$",
+      "title": "Han–Ji–Xiong Conjecture III.7 on the term count for the Sec q-grammar"
+    },
+    "zh": {
+      "contribution": "冻结命题明确使用降序交错排序与形式多项式系数，从零下标的 y 出发，对支持集基数给出前两阶的值及其后的奇偶两支公式。",
+      "credit": "Guo-Niu Han、Kathy Q. Ji 与 Huan Xiong 在 arXiv:2604.23959v2 第 66 页提出猜想 III.7 并列出初值。后来完成的形式化证明见所引 TrureTuring 固定声明。",
+      "motivation": "排序会使不同替换过程产生的词合并。精确的支持集基数刻画了正割文法在各个正阶迭代中产生多少个不同的项。",
+      "statement": "令 $G_{\\mathrm{Sec}}$ 为下列 $q$-导数文法。对每个 $j\\ge 0$，其替换规则为\n\n$$\nR(x_j)=q^j(1+x_jx_{j+1}),\\qquad R(y_j)=q^j y_jx_{j+1}.\n$$\n\n$R(x_j)$ 中的 $1$ 表示空词。排序 $\\rho$ 按下标递减排列字母，下标相同时 $x_j$ 排在 $y_j$ 之前。记 $\\uparrow$ 为将词中每个字母的下标加一的操作。对词 $w_1\\cdots w_m$ 定义\n\n$$\nD(w_1\\cdots w_m)=\\sum_{i=1}^{m}\\rho\\bigl(w_1\\cdots w_{i-1}\\,R(w_i)\\,\\uparrow(w_{i+1}\\cdots w_m)\\bigr).\n$$\n\n将 $\\rho$ 和 $D$ 按 $\\mathbb Z[q]$ 线性延拓。记 $D^n$ 为 $D$ 的 $n$ 次迭代，记 $\\Omega(E)$ 为 $E$ 合并同类项后多项式系数非零的不同词的个数。\n\n猜想断言下式对每个整数 $n\\ge 1$ 成立，其中 $k$ 为整数。\n\n$$\n\\Omega(D^n(y_0))=\n\\begin{cases}\n1 & n=1,\\\\\n3 & n=2,\\\\\n(20k^3+33k^2+k-6)/6 & n=2k+1,\\ k\\ge 1,\\\\\n(20k-17)(k+1)k/6 & n=2k,\\ k\\ge 2 .\n\\end{cases}\n$$",
+      "title": "Han–Ji–Xiong 猜想 III.7（正割 q-文法的项数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062300-1B4E-HanJiXiongSecQGrammarTermCount",
+  "review_scope": {
+    "boundary_cases": "The sum for the empty word is empty. The initial orders one and two are explicit branches, order zero is excluded, and the general odd and even branches start at three and four.",
+    "correspondence": {
+      "conclusion": "The support size equals 1 at n=1, equals 3 at n=2, and equals the respective cubic expression divided by six on each remaining odd or even order.",
+      "correspondence": "Boolean tags and natural indices represent letters, ordered lists represent words, X represents q and finite support implements collection of like words. The parity tests recover the exact bounds and quotients of the source.",
+      "definitions": "Section 3.10 fixes the two replacements and DIO. Definitions 3.3 and 3.5–3.7 fix normalization, suffix shift, derivative and iteration. Appendix III defines a term by a nonzero coefficient.",
+      "hypotheses": "The order n is a positive integer. The index j ranges over the nonnegative integers and q is formal. The relevant group-algebra expressions stay in positive words with coefficients generated over the integers.",
+      "reviewer": "site-review-duXhbOwDVqlbSop5_kiT92yPJDg0Xv8k0sNzt5Qjnvs",
+      "scope": "The target is the full positive-order count in Conjecture III.7 for the DIO grammar with y_j replaced by q^j y_j x_{j+1}. The paper records the formula as a conjecture and credits the authors with its statement.",
+      "source_statement": "Appendix III, Conjecture III.7 on p. 66 states the four-case formula for the distinct-word count of every positive derivative order on y_0 in uppercase Sec."
+    },
+    "dependencies": "The target uses Mathlib finite supports, polynomials, ordered lists and natural-number arithmetic to express definitions from the paper. The later TrureTuring proof is a separate cited declaration.",
+    "domains": "Finite positive-letter words include the empty word. The orbit of y_0 stays in this domain, and the injection of the integers into the source characteristic-zero ring preserves support after collecting terms.",
+    "nonvacuity": "The starting singleton has coefficient one, order one has support containing x_1 y_0, and the quantified domain contains an input for each of the four cases.",
+    "preparer": "site-publication-5485caefe6ca070ccd60ded5e5b41734e58961c3",
+    "reviewer": "site-review-duXhbOwDVqlbSop5_kiT92yPJDg0Xv8k0sNzt5Qjnvs",
+    "source_sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9",
+    "target_digest": "79c9952d05581ef0f77283d1cd08f316024d283846c0c984dc4785b0b3fe6264"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guo-Niu Han",
+      "Kathy Q. Ji",
+      "Huan Xiong"
+    ],
+    "locator": "arXiv:2604.23959v2, Appendix III, Conjecture III.7, printed and PDF p. 66. The grammar is defined in §3.10, p. 14.",
+    "path": "README.md",
+    "prior_credit": "Han, Ji and Xiong stated the formula as Conjecture III.7 and supplied initial counts. TrureTuring subsequently formalized a proof of the full positive-order claim in the cited fixed dev revision.",
+    "revision": "5485caefe6ca070ccd60ded5e5b41734e58961c3",
+    "sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9"
+  },
+  "source_digest": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9",
+  "sources": {
+    "README.md": {
+      "sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nprivate abbrev SecLetter := Bool × ℕ\n\n-- The Boolean is false for x and true for y.\nprivate def secDioLe (a b : SecLetter) : Prop :=\n  b.2 < a.2 ∨ (a.2 = b.2 ∧ (a.1 = false ∨ b.1 = true))\n\nprivate instance : DecidableRel secDioLe := fun a b => by\n  unfold secDioLe\n  infer_instance\n\nprivate def secDio (w : List SecLetter) : List SecLetter :=\n  w.insertionSort secDioLe\n\nprivate def secShift (w : List SecLetter) : List SecLetter :=\n  w.map fun v => (v.1, v.2 + 1)\n\nprivate noncomputable def secRule (v : SecLetter) : List SecLetter →₀ ℤ[X] :=\n  if v.1 then Finsupp.single [v, (false, v.2 + 1)] (X ^ v.2)\n  else Finsupp.single [] (X ^ v.2) + Finsupp.single [v, (false, v.2 + 1)] (X ^ v.2)\n\nprivate noncomputable def secDerivWord (w : List SecLetter) : List SecLetter →₀ ℤ[X] :=\n  ∑ j ∈ Finset.range w.length,\n    (secRule (w.getD j (false, 0))).sum fun t c =>\n      Finsupp.single (secDio (w.take j ++ t ++ secShift (w.drop (j + 1)))) c\n\nprivate noncomputable def secDeriv (E : List SecLetter →₀ ℤ[X]) : List SecLetter →₀ ℤ[X] :=\n  E.sum fun w c => c • secDerivWord w\n\nprivate def secOmegaFormula (n : ℕ) : ℕ :=\n  if n = 1 then 1\n  else if n = 2 then 3\n  else if n % 2 = 1 then (20 * (n / 2) ^ 3 + 33 * (n / 2) ^ 2 + n / 2 - 6) / 6\n  else (20 * (n / 2) - 17) * (n / 2 + 1) * (n / 2) / 6\n\n/-- Han, Ji and Xiong, arXiv:2604.23959v2, Appendix III, Conjecture III.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (secDeriv^[n] (Finsupp.single [(true, 0)] 1)).support.card = secOmegaFormula n\n",
+    "state": "preparing",
+    "target_digest": "79c9952d05581ef0f77283d1cd08f316024d283846c0c984dc4785b0b3fe6264"
+  },
+  "target_id": "proposition"
+}
