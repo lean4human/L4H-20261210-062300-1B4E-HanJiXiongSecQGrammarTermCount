@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062300-1B4E-HanJiXiongSecQGrammarTermCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G_{\\mathrm{Sec}}$ be the $q$-derivative grammar with the following rules for every $j\\ge 0$.\n\n$$\nR(x_j)=q^j(1+x_jx_{j+1}),\\qquad R(y_j)=q^j y_jx_{j+1}.\n$$\n\nThe $1$ in $R(x_j)$ denotes the empty word. The order $\\rho$ sorts letters by decreasing index, placing $x_j$ before $y_j$ at equal index. Write $\\uparrow$ for the operation that adds one to every index in a word. On a word $w_1\\cdots w_m$ define\n\n$$\nD(w_1\\cdots w_m)=\\sum_{i=1}^{m}\\rho\\bigl(w_1\\cdots w_{i-1}\\,R(w_i)\\,\\uparrow(w_{i+1}\\cdots w_m)\\bigr).\n$$\n\nExtend $\\rho$ and $D$ linearly over $\\mathbb Z[q]$. Let $D^n$ denote $n$ iterations of $D$, and let $\\Omega(E)$ count the distinct words of $E$ whose polynomial coefficients are nonzero after like terms have been collected.\n\nFor every integer $n\\ge 1$, the conjecture asserts the following formula, with $k$ an integer.\n\n$$\n\\Omega(D^n(y_0))=\n\\begin{cases}\n1 & n=1,\\\\\n3 & n=2,\\\\\n(20k^3+33k^2+k-6)/6 & n=2k+1,\\ k\\ge 1,\\\\\n(20k-17)(k+1)k/6 & n=2k,\\ k\\ge 2 .\n\\end{cases}\n$$",
+          "title": "Han–Ji–Xiong Conjecture III.7 on the term count for the Sec q-grammar",
+          "value": "The four cases determine the support size of every positive iterated derivative for $G_{\\mathrm{Sec}}$, giving an exact cubic formula on each parity beyond the first two orders."
+        },
+        "zh": {
+          "statement": "令 $G_{\\mathrm{Sec}}$ 为下列 $q$-导数文法。对每个 $j\\ge 0$，其替换规则为\n\n$$\nR(x_j)=q^j(1+x_jx_{j+1}),\\qquad R(y_j)=q^j y_jx_{j+1}.\n$$\n\n$R(x_j)$ 中的 $1$ 表示空词。排序 $\\rho$ 按下标递减排列字母，下标相同时 $x_j$ 排在 $y_j$ 之前。记 $\\uparrow$ 为将词中每个字母的下标加一的操作。对词 $w_1\\cdots w_m$ 定义\n\n$$\nD(w_1\\cdots w_m)=\\sum_{i=1}^{m}\\rho\\bigl(w_1\\cdots w_{i-1}\\,R(w_i)\\,\\uparrow(w_{i+1}\\cdots w_m)\\bigr).\n$$\n\n将 $\\rho$ 和 $D$ 按 $\\mathbb Z[q]$ 线性延拓。记 $D^n$ 为 $D$ 的 $n$ 次迭代，记 $\\Omega(E)$ 为 $E$ 合并同类项后多项式系数非零的不同词的个数。\n\n猜想断言下式对每个整数 $n\\ge 1$ 成立，其中 $k$ 为整数。\n\n$$\n\\Omega(D^n(y_0))=\n\\begin{cases}\n1 & n=1,\\\\\n3 & n=2,\\\\\n(20k^3+33k^2+k-6)/6 & n=2k+1,\\ k\\ge 1,\\\\\n(20k-17)(k+1)k/6 & n=2k,\\ k\\ge 2 .\n\\end{cases}\n$$",
+          "title": "Han–Ji–Xiong 猜想 III.7（正割 q-文法的项数）",
+          "value": "这四种情形确定了 $G_{\\mathrm{Sec}}$ 的每个正阶迭代导数的支持集大小。从三阶起，项数分别由奇阶和偶阶的三次多项式精确给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guo-Niu Han",
+          "Kathy Q. Ji",
+          "Huan Xiong"
+        ],
+        "locator": "arXiv:2604.23959v2, Appendix III, Conjecture III.7, printed and PDF p. 66. The grammar is defined in §3.10, p. 14.",
+        "path": "README.md",
+        "prior_credit": "Han, Ji and Xiong stated the formula as Conjecture III.7 and supplied initial counts. TrureTuring subsequently formalized a proof of the full positive-order claim in the cited fixed dev revision.",
+        "revision": "5485caefe6ca070ccd60ded5e5b41734e58961c3",
+        "sha256": "c034a991ef4256375ef91a2164900f532d57b90ff62f1cdfec53d8c039423cb9"
+      },
+      "state": "preparing",
+      "target_digest": "79c9952d05581ef0f77283d1cd08f316024d283846c0c984dc4785b0b3fe6264"
+    }
+  }
 }
